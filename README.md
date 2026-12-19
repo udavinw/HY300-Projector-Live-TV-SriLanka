@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android%20TV%20%7C%20projectors-3ddc84)
 ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter)
-![Version](https://img.shields.io/badge/version-1.5.0-E9A13B)
+![Version](https://img.shields.io/badge/version-1.5.1-E9A13B)
 
 <img src="docs/screenshots/guide.png" alt="The channel guide: a large preview of the focused channel above a grid of channel tiles" width="100%">
 
@@ -98,7 +98,7 @@ Typed numbers tune as soon as no longer number could still match. Otherwise they
 2. Copy it to the projector (USB stick, or a file-sharing app such as *Send Files to TV*), or install it from a computer:
    ```sh
    adb connect <projector-ip>
-   adb install -r LankaLive-v1.5.0.apk
+   adb install -r LankaLive-v1.5.1.apk
    ```
 3. If Android asks, allow your file manager to **install unknown apps**.
 4. Open **Lanka Live** from the home screen. It appears in both the regular and the Android TV launcher.

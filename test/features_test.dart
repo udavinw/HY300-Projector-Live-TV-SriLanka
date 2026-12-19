@@ -1,6 +1,7 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lanka_tv/data/app_updater.dart';
+import 'package:lanka_tv/data/clock_check.dart';
 import 'package:lanka_tv/data/number_entry.dart';
 import 'package:lanka_tv/data/sleep_timer.dart';
 
@@ -56,6 +57,34 @@ void main() {
 
     test('ignores a release with no APK', () {
       expect(parseRelease('{"tag_name": "v1.5.0", "assets": []}'), isNull);
+    });
+  });
+
+  group('device clock check', () {
+    test('a cached reply counts its time in the cache (Date + Age)', () {
+      // Real reply from captive.apple.com: cached for ~67 hours.
+      final time = serverTimeFromHeaders({'date': 'Wed, 16 Dec 2026 10:49:49 GMT', 'age': '243437'});
+      expect(time, DateTime.utc(2026, 12, 19, 6, 27, 6));
+    });
+
+    test('a fresh reply is just its Date', () {
+      expect(serverTimeFromHeaders({'date': 'Sat, 19 Dec 2026 06:26:58 GMT'}), DateTime.utc(2026, 12, 19, 6, 26, 58));
+      expect(serverTimeFromHeaders({}), isNull);
+      expect(serverTimeFromHeaders({'date': 'not a date'}), isNull);
+    });
+
+    test('one wrong server cannot make a correct clock look wrong', () {
+      const right = Duration(seconds: 3), stale = Duration(hours: 67);
+      expect(consensusOffset([stale, right, right]), right);
+      expect(consensusOffset([right, stale]), right);
+      expect(consensusOffset([-stale, right]), right);
+      expect(consensusOffset([right]), right);
+      expect(consensusOffset([]), isNull);
+    });
+
+    test('a clock that really is wrong is still caught', () {
+      const off = Duration(days: 400);
+      expect(consensusOffset([off, off, off + const Duration(seconds: 2)]), off);
     });
   });
 
