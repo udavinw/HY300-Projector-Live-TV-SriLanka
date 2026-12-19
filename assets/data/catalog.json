@@ -1,0 +1,1036 @@
+{
+ "generated": "2026-12-19",
+ "channels": [
+  {
+   "id": "AhasaTV.lk",
+   "name": "Ahasa TV",
+   "region": "lk",
+   "logo": "https://ahasatv.lk/_next/image?url=%2Flogo.png&w=256&q=75",
+   "sources": [
+    {
+     "url": "https://ahasatv.lk/live-stream/rewind-3600.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "AsiaTV.lk",
+   "name": "Asia TV",
+   "region": "lk",
+   "logo": "https://saddlebrown-jellyfish-181801.hostingersite.com/ATV-logo.png",
+   "sources": [
+    {
+     "url": "https://stream.asiatvnet.com/1/live/master.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "CharanaTV.lk",
+   "name": "Charana TV",
+   "region": "lk",
+   "logo": "",
+   "sources": [
+    {
+     "url": "https://edge3-moblive.yuppcdn.net/transhd2/smil:chtv05.smil/index.m3u8",
+     "quality": "360p"
+    }
+   ]
+  },
+  {
+   "id": "HiruTV.lk",
+   "name": "Hiru TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/M66UqPB.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/hiru/stream_0/index.m3u8",
+     "quality": "576p"
+    },
+    {
+     "url": "https://tv.hiruhost.com:1936/8012/8012/playlist.m3u8",
+     "quality": "360p",
+     "partTime": true
+    }
+   ]
+  },
+  {
+   "id": "ImaiTV.lk",
+   "name": "Imai TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/9tODclu.png",
+   "sources": [
+    {
+     "url": "https://jalworldiptv.vercel.app/iptv/imaitv/playlist.m3u8",
+     "quality": "576i"
+    }
+   ]
+  },
+  {
+   "id": "ITN.lk",
+   "name": "ITN",
+   "region": "lk",
+   "logo": "https://i.imgur.com/NLu3guG.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/itn/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "JayaTV.lk",
+   "name": "Jaya TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/J8NA1i9.jpeg",
+   "sources": [
+    {
+     "url": "https://live.jayatv.lk/hls/stream.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://edge3-moblive.yuppcdn.net/drm/smil:jayamagatvdrm.smil/index.m3u8",
+     "quality": "480p"
+    }
+   ]
+  },
+  {
+   "id": "MonaraTV.lk",
+   "name": "Monara TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/EB99mzR.png",
+   "sources": [
+    {
+     "url": "https://jk3lz8xklw79-hls-live.5centscdn.com/lpl/d0dbe915091d400bd8ee7f27f0791303.sdp/playlist.m3u8",
+     "quality": "720p",
+     "partTime": true
+    }
+   ]
+  },
+  {
+   "id": "NDTVLANKA.lk",
+   "name": "NDTV LANKA",
+   "region": "lk",
+   "logo": "https://i.imgur.com/5cyTVRJ.png",
+   "sources": [
+    {
+     "url": "https://g4wlkqqwl23a-hls-live.5centscdn.com/NDTVLANKA/1ff5fa54d14c3ff6c6bd3918bbb7db5d.sdp/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "Rupavahini.lk",
+   "name": "Rupavahini",
+   "region": "lk",
+   "logo": "https://i.imgur.com/vgHTfR0.png",
+   "sources": [
+    {
+     "url": "https://rpn.bozztv.com/slrclive/slrc/slrclive/index.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/rupavahini/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "ShakthiTV.lk",
+   "name": "Shakthi TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/RX6IwK8.png",
+   "sources": [
+    {
+     "url": "https://mumbai-edge.smartplaytv.in/ShakthiTV/index.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "ShraddhaTV.lk",
+   "name": "Shraddha TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/sZ3fEMi.png",
+   "sources": [
+    {
+     "url": "https://edge3-moblive.yuppcdn.net/drm1/smil:shraddhatvdrm.smil/index.m3u8",
+     "quality": "480p"
+    }
+   ]
+  },
+  {
+   "id": "SirasaTV.lk",
+   "name": "Sirasa TV",
+   "region": "lk",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Sirasa_TV_Logo.png/500px-Sirasa_TV_Logo.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/sirasa/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "SiyathaTV.lk",
+   "name": "Siyatha TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/9Zc8G7i.png",
+   "sources": [
+    {
+     "url": "https://rtmp01.voaplus.com/hls/6x6ik312qk4grfxocfcv.m3u8",
+     "quality": "576p"
+    },
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/siyatha/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "StarTamilTelevision.lk",
+   "name": "Star Tamil Television",
+   "region": "lk",
+   "logo": "https://i.imgur.com/fjHcr9z.jpg",
+   "sources": [
+    {
+     "url": "https://edge4-moblive.yuppcdn.net/trans1sd/smil:strtml19.smil/playlist.m3u8?dvr=",
+     "quality": "360p"
+    }
+   ]
+  },
+  {
+   "id": "Swarnavahini.lk",
+   "name": "Swarnavahini",
+   "region": "lk",
+   "logo": "https://i.imgur.com/0hnpeq9.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/swarnawahini/master.m3u8",
+     "quality": "576p"
+    },
+    {
+     "url": "https://teledrama.ebc.lk/TTT/proxy.php",
+     "quality": "480p"
+    }
+   ]
+  },
+  {
+   "id": "TalentTV.lk",
+   "name": "Talent TV",
+   "region": "lk",
+   "logo": "https://talenttv.lk/logo-footer.png",
+   "sources": [
+    {
+     "url": "https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8",
+     "quality": "480p"
+    },
+    {
+     "url": "http://live.talenttv.lk:8080/hls/x8kd5n3tm8e8lsv/index.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "TheBuddhist.lk",
+   "name": "The Buddhist",
+   "region": "lk",
+   "logo": "https://i.imgur.com/DUzOKWM.png",
+   "sources": [
+    {
+     "url": "https://edge3-moblive.yuppcdn.net/drm1/smil:thebuddhistdrm.smil/index.m3u8",
+     "quality": "480p"
+    }
+   ]
+  },
+  {
+   "id": "TNLTV.lk",
+   "name": "TNL TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/UWsxPJK.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/tv-supreme/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "TVDerana.lk",
+   "name": "TV Derana",
+   "region": "lk",
+   "logo": "https://i.imgur.com/vToOI2s.png",
+   "sources": [
+    {
+     "url": "https://str001.peotv.lk/ndrm/live/derana/master.m3u8",
+     "quality": "576p"
+    }
+   ]
+  },
+  {
+   "id": "VerbumTV.lk",
+   "name": "Verbum TV",
+   "region": "lk",
+   "logo": "https://i.imgur.com/YEKEaB4.png",
+   "sources": [
+    {
+     "url": "https://video-eu1.streamerr.co/hls/scb80244b91/live.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://edge3-moblive.yuppcdn.net/drm1/smil:verbumtvdrm.smil/index.m3u8",
+     "quality": "480p",
+     "partTime": true
+    }
+   ]
+  },
+  {
+   "id": "AlJazeera.qa",
+   "name": "Al Jazeera English",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
+   "sources": [
+    {
+     "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00222-amg00222c4-amgplt0002.playout.now3.amagi.tv/aljazeera-noscte/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "DW.de",
+   "name": "DW News",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png",
+   "sources": [
+    {
+     "url": "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "France24.fr",
+   "name": "France 24 English",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/France%2024.png",
+   "sources": [
+    {
+     "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00106-france24-france24-samsunguk-qvpp8.amagi.tv/playlist/amg00106-france24-france24-samsunguk/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "CNA.sg",
+   "name": "CNA",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://i.imgur.com/awIDugE.png",
+   "sources": [
+    {
+     "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "NHKWorldJapan.jp",
+   "name": "NHK World-Japan",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/NHK_World_Transparent.png",
+   "sources": [
+    {
+     "url": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "EuronewsEnglish.fr",
+   "name": "Euronews",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://provider-static.plex.tv/epg/cms/production/f0a48729-6f08-43e4-9cc4-44ba472281de/Marc_Faron_-_Wurl_Plex_assets_Channel-logo-white3x2_ENrdx.png",
+   "sources": [
+    {
+     "url": "https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://streams.sofast.tv/euronewsen/live/eds/euronews-en/25017/euronews-en.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "TRTWorld.tr",
+   "name": "TRT World",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",
+   "sources": [
+    {
+     "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+     "quality": "1080p",
+     "partTime": true
+    }
+   ]
+  },
+  {
+   "id": "CGTN.cn",
+   "name": "CGTN",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png",
+   "sources": [
+    {
+     "url": "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "WION.in",
+   "name": "WION",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://xstreamcp-assets-msp.streamready.in/assets/ZEEDIGITAL/LIVECHANNEL/67ed357bd88a5f7a856b6fbb/images/LOGO/LOGO_14l9kmNae_WION-(2).png",
+   "sources": [
+    {
+     "url": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://wion-klowdtv.amagi.tv/playlist.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "DDIndia.in",
+   "name": "DD India",
+   "region": "intl",
+   "category": "News",
+   "logo": "https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20India.png",
+   "sources": [
+    {
+     "url": "https://d2gvyg6lvauoko.cloudfront.net/230226/ddindia/chunks.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://d2gvyg6lvauoko.cloudfront.net/230226/ddindia/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b",
+     "quality": "720p"
+    },
+    {
+     "url": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/ceda14583477426aa162a65392d8ea07/index.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "BloombergTV.us",
+   "name": "Bloomberg",
+   "region": "intl",
+   "category": "Business",
+   "logo": "https://i.imgur.com/R7FCaB5.png",
+   "sources": [
+    {
+     "url": "https://bloomberg.com/media-manifest/streams/asia.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://bloomberg.com/media-manifest/streams/us.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "CricketGold.au",
+   "name": "Cricket Gold",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://resources.cricket-australia.pulselive.com/cricket-australia/photo/2025/07/25/836eddae-4329-4542-ad17-dcd37e9d951a/Cricket-Gold-1920x1080_noBG.png",
+   "sources": [
+    {
+     "url": "https://streams2.sofast.tv/ptnr-yupptv/title-cricketgold/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/b2048bb8-1686-4432-aa50-647245383e0c/manifest.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://streams2.sofast.tv/scheduler/scheduleMaster/418.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://d382r3rgbxdixq.cloudfront.net/scheduler/scheduleMaster/418.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "RedBullTV.at",
+   "name": "Red Bull TV",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png",
+   "sources": [
+    {
+     "url": "https://769a97d9.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://3ea22335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVl9ITFM/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://d1hlbgn3fph0cz.cloudfront.net/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_3360.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "FIFAPlus.uk",
+   "name": "FIFA+",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/FIFA%2B_(2025).svg/960px-FIFA%2B_(2025).svg.png",
+   "sources": [
+    {
+     "url": "https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://ba3e2e93.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c0VuZ2xpc2hfSExT/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://4397879b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWRlX0ZJRkFQbHVzR2VybWFuX0hMUw/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://6c849fb3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctbXhfRklGQVBsdXNTcGFuaXNoLTFfSExT/playlist.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "beINSPORTSXTRA.us",
+   "name": "beIN SPORTS XTRA",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
+   "sources": [
+    {
+     "url": "https://bein-xtra-bein.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://bein-beinxtrasports-firetv.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://bein-xtra-xumo.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "TennisChannel.us",
+   "name": "Tennis Channel",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/tsljAnY.png",
+   "sources": [
+    {
+     "url": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischannelnl-samsungnl/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://tennischannelintl-rakuten.amagi.tv/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://tennischannel-int-samsunguk.amagi.tv/playlist.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "FuboSportsNetwork.us",
+   "name": "Fubo Sports",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Fubo_Sports_Network_2023_Logo.webp/960px-Fubo_Sports_Network_2023_Logo.webp.png",
+   "sources": [
+    {
+     "url": "https://dnf08l6u6uxnz.cloudfront.net/master.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://wurlfubo.global.transmit.live/hls/67eb094ee3ed1615e41629ae/v1/fubotv_fubo_sports_network_1/vizio_us/latest/main/hls/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "TraceSportStars.fr",
+   "name": "Trace Sport Stars",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/FabFP5A.png",
+   "sources": [
+    {
+     "url": "https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://trace-sportstars-samsungnz.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://tracesportstars-klowdtv.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "http://tracesportstars-samsunges.amagi.tv/hls/amagi_hls_data_samsunguk-tracesport-samsungspain/CDN/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "FightNetwork.ca",
+   "name": "Fight Network",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/vlKPZHR.png",
+   "sources": [
+    {
+     "url": "https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://d12a2vxqkkh1bo.cloudfront.net/hls/main.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "Unbeaten.us",
+   "name": "Unbeaten",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/LmkNt3v.png",
+   "sources": [
+    {
+     "url": "https://d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://unbeaten-tcl.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "SportsGrid.us",
+   "name": "SportsGrid",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/ulGKX30.png",
+   "sources": [
+    {
+     "url": "https://sportsgrid-klowdtv.amagi.tv/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://sportsgrid-tribal.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00315-sportsgrid-firetv.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://sportsgrid-plex.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://sportsgrid-samsungus.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "PGATour.us",
+   "name": "PGA Tour",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/J0TY9dG.png",
+   "sources": [
+    {
+     "url": "https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://pb-783hpus5r91wv.akamaized.net/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "Stadium.us",
+   "name": "Stadium",
+   "region": "intl",
+   "category": "Sports",
+   "logo": "https://i.imgur.com/SnZOiER.png",
+   "sources": [
+    {
+     "url": "https://wurl120sports.global.transmit.live/hls/679a907dce42a042c23ace37/v1/stadium_gracenote/samsung_us/latest/main/hls/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadium_gracenote/vizio_us/latest/main/hls/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "MovieSphere.us",
+   "name": "MovieSphere",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/0sfk3yp.png",
+   "sources": [
+    {
+     "url": "https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00353-amg00353c32-samsung-nz-3588.playouts.now.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://pb-wmei1j77c66s0.akamaized.net/MovieSphere.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "MovieSphereGold.us",
+   "name": "MovieSphere Gold",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/MovieSphere_Gold_2025_logo.svg/500px-MovieSphere_Gold_2025_logo.svg.png",
+   "sources": [
+    {
+     "url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "GREATmovies.uk",
+   "name": "GREAT! movies",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "",
+   "sources": [
+    {
+     "url": "https://amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv/playlist/amg01753-narrativeentert-greatmovies-samsunguk/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "GREATromance.uk",
+   "name": "GREAT! romance",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "",
+   "sources": [
+    {
+     "url": "https://amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv/playlist/amg01753-narrativeentert-greatchristmas-samsunguk/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "HallmarkMoviesMore.us",
+   "name": "Hallmark Movies & More",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://provider-static.plex.tv/epg/cms/production/29af70d1-d3ba-4a16-bc4d-bd99e7e7def4/hallmark-movies-and-more_color.png",
+   "sources": [
+    {
+     "url": "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://pb-clwlfvkqpn19r.akamaized.net/Hallmark_Movies_&_More.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "ScaresbyShudder.us",
+   "name": "Scares by Shudder",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://www.bgr.com/bgr/entertainment/freevee-added-5-spooky-new-live-channels-just-in-time-for-halloween/Scares-by-Shudder.jpg",
+   "sources": [
+    {
+     "url": "https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951349/hls/playlist.m3u8?ads.xumo_channelId=99951349",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://wurlrainbowmedia.global.transmit.live/hls/68c49e4709574e8405506cb3/v1/amc_scaresbyshudder_1/lg_us/latest/main/hls/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amc-scaresbyshudder-1-us.vizio.wurl.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "MyTimeMovieNetwork.uk",
+   "name": "MyTime Movies",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/pw4NZK1.png",
+   "sources": [
+    {
+     "url": "https://appletree-mytimeuk-rakuten.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://appletree-mytimeuk-samsung.amagi.tv/playlist.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "MyTimeMovieNetworkEast.us",
+   "name": "MyTime Movies East",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/HYgxPVQ.png",
+   "sources": [
+    {
+     "url": "https://appletree-mytimeau-samsung.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://mytime-tcl.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://mytimeuk-rakuten-samsung.amagi.tv/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "OuterSphere.us",
+   "name": "OuterSphere Sci-Fi",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://provider-static.plex.tv/epg/cms/production/f162df8b-6532-43fe-9202-83a658090651/OuterSphere_1500x1000_Logo_Dark_-_Chris_Connors__1_.png",
+   "sources": [
+    {
+     "url": "https://d3o593mz1glx8d.cloudfront.net/OuterSphere_US.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00353-amg00353c17-vizio-us-2569.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-outersphere-vizious/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://amg00353-amg00353c17-xumo-us-2554.playouts.now.amagi.tv/lionsgate-otspr-xumo/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "ARTFLIXMovieClassics.us",
+   "name": "ARTFLIX Classics",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/5pOZQB4.png",
+   "sources": [
+    {
+     "url": "https://amogonetworx-artflix-1-nl.samsung.wurl.tv/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://amogonetworx-artflix-1-se.samsung.wurl.tv/playlist.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "24HourFreeMovies.us",
+   "name": "24 Hour Free Movies",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/iSVnzR1.png",
+   "sources": [
+    {
+     "url": "https://d1j2u714xk898n.cloudfront.net/scheduler/scheduleMaster/145.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "GravitasMovies.us",
+   "name": "Gravitas Movies",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/H2hD4vT.png",
+   "sources": [
+    {
+     "url": "https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "FilmRiseWestern.us",
+   "name": "FilmRise Western",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://provider-static.plex.tv/epg/cms/production/924cac96-f0da-4eea-aab9-87c708a87f99/FilmRise_Western_1500x1000_Light_Logo.png",
+   "sources": [
+    {
+     "url": "https://dz05z8iljgvbe.cloudfront.net/master.m3u8",
+     "quality": "720p"
+    }
+   ]
+  },
+  {
+   "id": "Cinevault80s.us",
+   "name": "Cinevault 80s",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/xaCyyDd.png",
+   "sources": [
+    {
+     "url": "https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8",
+     "quality": "540p"
+    }
+   ]
+  },
+  {
+   "id": "DUST.us",
+   "name": "DUST Sci-Fi Shorts",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://i.imgur.com/FxYhME9.png",
+   "sources": [
+    {
+     "url": "https://dqi7ayt2o24fn.cloudfront.net/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  },
+  {
+   "id": "MaverickBlackCinema.us",
+   "name": "Maverick Black Cinema",
+   "region": "intl",
+   "category": "Movies",
+   "logo": "https://images.fubo.tv/station_logos/maverick_black_cinema_c.png",
+   "sources": [
+    {
+     "url": "https://maverick-maverick-black-cinema-1-us.samsung.wurl.tv/playlist.m3u8",
+     "quality": "720p"
+    },
+    {
+     "url": "https://maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8",
+     "quality": "1080p"
+    },
+    {
+     "url": "https://wurlmaverickentertainment.global.transmit.live/hls/699df6f877454f2624d7653d/playlist.m3u8",
+     "quality": "1080p"
+    }
+   ]
+  }
+ ]
+}
