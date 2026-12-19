@@ -60,3 +60,6 @@ app.*.map.json
 .env.*
 local.properties
 /android/local.properties
+
+# Personal notes
+/FEATURE_IDEAS.md

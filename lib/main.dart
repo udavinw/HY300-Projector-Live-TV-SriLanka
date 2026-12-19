@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app/theme.dart';
+import 'data/sleep_timer.dart';
 import 'screens/splash_screen.dart';
+import 'widgets/sleep_warning.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,11 +13,13 @@ void main() {
     DeviceOrientation.landscapeRight,
   ]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  runApp(const LankaLiveApp());
+  runApp(LankaLiveApp(sleepTimer: SleepTimer()));
 }
 
 class LankaLiveApp extends StatelessWidget {
-  const LankaLiveApp({super.key});
+  const LankaLiveApp({super.key, required this.sleepTimer});
+
+  final SleepTimer sleepTimer;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +35,10 @@ class LankaLiveApp extends StatelessWidget {
         const SingleActivator(LogicalKeyboardKey.numpadEnter): const ActivateIntent(),
         const SingleActivator(LogicalKeyboardKey.gameButtonA): const ActivateIntent(),
       },
-      builder: (context, child) => _DesignCanvas(child: child!),
-      home: const SplashScreen(),
+      builder: (context, child) => _DesignCanvas(
+        child: SleepWarning(timer: sleepTimer, child: child!),
+      ),
+      home: SplashScreen(sleepTimer: sleepTimer),
     );
   }
 }

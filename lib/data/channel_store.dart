@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../models/channel.dart';
 import 'channel_health.dart';
+import 'app_updater.dart';
 import 'favourites.dart';
+import 'sleep_timer.dart';
 import 'view_settings.dart';
 
 /// The menu sections, shared by the home menu and the in-player channel list.
@@ -23,11 +25,12 @@ enum GuideSection {
 /// Everything the screens share: the channel list, live health, favourites
 /// and viewer settings.
 class ChannelStore {
-  ChannelStore({required List<Channel> channels, required this.updatedOnline})
+  ChannelStore({required List<Channel> channels, required this.updatedOnline, required this.sleepTimer})
       : allChannels = channels,
         health = ChannelHealth(channels),
         favourites = Favourites(),
-        settings = ViewSettings();
+        settings = ViewSettings(),
+        updater = AppUpdater();
 
   /// Every channel, including any hidden by settings.
   final List<Channel> allChannels;
@@ -35,6 +38,12 @@ class ChannelStore {
   final ChannelHealth health;
   final Favourites favourites;
   final ViewSettings settings;
+
+  /// App-wide, so it keeps running between the guide and the player.
+  final SleepTimer sleepTimer;
+
+  /// New versions from GitHub Releases (the app is sideloaded).
+  final AppUpdater updater;
 
   Future<void> loadPreferences() => Future.wait([favourites.load(), settings.load()]);
 

@@ -9,6 +9,8 @@ import '../app/theme.dart';
 import '../data/channel_health.dart';
 import '../data/channel_store.dart';
 import '../data/clock_check.dart';
+import '../data/number_entry.dart';
+import '../data/sleep_timer.dart';
 import '../models/channel.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/channel_logo.dart';
@@ -82,6 +84,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
   bool _panelHome = false;
   final ScrollController _panelScroll = ScrollController();
 
+  /// Digits typed on the remote so far, waiting to be tuned.
+  String _typedNumber = '';
+  Timer? _numberTimer;
+  static const _numberEntryTimeout = Duration(milliseconds: 1600);
+
   Channel get _channel => _playlist[_index];
 
   @override
@@ -103,6 +110,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _timeoutTimer?.cancel();
     _zapDebounce?.cancel();
     _skipTimer?.cancel();
+    _numberTimer?.cancel();
     store.health.removeListener(_onHealthChanged);
     store.health.watching = null;
     _disposeController();
@@ -166,6 +174,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       if (token != _token || !mounted) return;
       _timeoutTimer?.cancel();
       store.health.reportPlayed(_channel, source);
+      store.settings.setLastChannel(_channel.id);
       setState(() => _status = _Status.playing);
       _showOverlay();
     } catch (_) {
@@ -360,6 +369,21 @@ class _PlayerScreenState extends State<PlayerScreen> {
     Navigator.of(context).pop();
   }
 
+  /// A channel marked off air is checked once more before switching to it.
+  /// Returns whether it is worth tuning.
+  Future<bool> _confirmOnAir(Channel channel) async {
+    if (!store.health.isOffline(channel) || channel.id == _channel.id) return true;
+    showTvNotice(context, '${channel.name} is off air. Checking again…', icon: Icons.portable_wifi_off_rounded);
+    final live = await store.health.checkOne(channel);
+    if (!mounted) return false;
+    if (!live) {
+      showTvNotice(context, '${channel.name} is still off air.', icon: Icons.portable_wifi_off_rounded);
+      return false;
+    }
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    return true;
+  }
+
   Future<void> _tuneFromPanel() async {
     if (_panelHome) {
       _goHome();
@@ -368,17 +392,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final list = _panelChannels;
     if (list.isEmpty) return;
     final channel = list[_panelIndex];
-    if (store.health.isOffline(channel) && channel.id != _channel.id) {
-      // Off air: check once more and only switch if it has come back.
-      showTvNotice(context, '${channel.name} is off air. Checking again…', icon: Icons.portable_wifi_off_rounded);
-      final live = await store.health.checkOne(channel);
-      if (!mounted || !_panelOpen) return;
-      if (!live) {
-        showTvNotice(context, '${channel.name} is still off air.', icon: Icons.portable_wifi_off_rounded);
-        return;
-      }
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    }
+    if (!await _confirmOnAir(channel) || !_panelOpen) return;
     _zapDirection = 0;
     // Compare with the playing channel before switching lists: the same
     // position in another list is a different channel.
@@ -397,6 +411,93 @@ class _PlayerScreenState extends State<PlayerScreen> {
   }
 
   // -------------------------------------------------------------------------
+  // Typing a channel number
+
+  void _typeDigit(int digit) {
+    _numberTimer?.cancel();
+    setState(() => _typedNumber += '$digit');
+    if (NumberEntry.canExtend(_typedNumber, store.channels.map((c) => c.number))) {
+      _numberTimer = Timer(_numberEntryTimeout, _commitNumber);
+    } else {
+      _commitNumber();
+    }
+  }
+
+  void _cancelNumber() {
+    _numberTimer?.cancel();
+    setState(() => _typedNumber = '');
+  }
+
+  /// The channel the typed digits name, if there is one.
+  Channel? get _typedChannel {
+    if (_typedNumber.isEmpty) return null;
+    final n = int.parse(_typedNumber);
+    for (final c in store.channels) {
+      if (c.number == n) return c;
+    }
+    return null;
+  }
+
+  Future<void> _commitNumber() async {
+    _numberTimer?.cancel();
+    if (_typedNumber.isEmpty) return;
+    final typed = int.parse(_typedNumber);
+    final channel = _typedChannel;
+    setState(() => _typedNumber = '');
+    if (channel == null) {
+      showTvNotice(context, 'There is no channel $typed.', icon: Icons.dialpad_rounded);
+      return;
+    }
+    if (!await _confirmOnAir(channel)) return;
+
+    // Keep zapping within the current list if the channel is in it;
+    // otherwise Up/Down continue through all channels.
+    var list = _playlist;
+    var index = list.indexWhere((c) => c.id == channel.id);
+    if (index < 0) {
+      list = store.channels;
+      index = list.indexWhere((c) => c.id == channel.id);
+      if (index < 0) return;
+    }
+    final alreadyPlaying = channel.id == _channel.id && _status != _Status.failed;
+    _zapDirection = 0;
+    setState(() {
+      _panelOpen = false;
+      if (!identical(list, _playlist)) {
+        _playlist = list;
+        _panelSection = GuideSection.all;
+      }
+      if (alreadyPlaying) _index = index;
+    });
+    if (alreadyPlaying) {
+      _showOverlay();
+      return;
+    }
+    _zapDebounce?.cancel();
+    _tune(index);
+  }
+
+  static const _digitKeys = [
+    LogicalKeyboardKey.digit0, LogicalKeyboardKey.digit1, LogicalKeyboardKey.digit2,
+    LogicalKeyboardKey.digit3, LogicalKeyboardKey.digit4, LogicalKeyboardKey.digit5,
+    LogicalKeyboardKey.digit6, LogicalKeyboardKey.digit7, LogicalKeyboardKey.digit8,
+    LogicalKeyboardKey.digit9,
+  ];
+  static const _numpadKeys = [
+    LogicalKeyboardKey.numpad0, LogicalKeyboardKey.numpad1, LogicalKeyboardKey.numpad2,
+    LogicalKeyboardKey.numpad3, LogicalKeyboardKey.numpad4, LogicalKeyboardKey.numpad5,
+    LogicalKeyboardKey.numpad6, LogicalKeyboardKey.numpad7, LogicalKeyboardKey.numpad8,
+    LogicalKeyboardKey.numpad9,
+  ];
+
+  static int? _digitOf(LogicalKeyboardKey key) {
+    final i = _digitKeys.indexOf(key);
+    if (i >= 0) return i;
+    final j = _numpadKeys.indexOf(key);
+    return j >= 0 ? j : null;
+  }
+
+  // -------------------------------------------------------------------------
   // Keys
 
   bool _isSelect(LogicalKeyboardKey k) =>
@@ -409,6 +510,20 @@ class _PlayerScreenState extends State<PlayerScreen> {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
     final key = event.logicalKey;
     final down = event is KeyDownEvent;
+
+    // Number keys work everywhere in the player, even over the channel list.
+    final digit = _digitOf(key);
+    if (digit != null) {
+      if (down) _typeDigit(digit);
+      return KeyEventResult.handled;
+    }
+    if (_typedNumber.isNotEmpty) {
+      if (_isSelect(key) && down) {
+        _commitNumber();
+        return KeyEventResult.handled;
+      }
+      _cancelNumber(); // any other key abandons the number, then acts as usual
+    }
 
     if (_panelOpen) {
       if (key == LogicalKeyboardKey.arrowUp) {
@@ -457,9 +572,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
     final buffering = playing && controller.value.isBuffering;
 
     return PopScope(
-      canPop: !_panelOpen,
+      canPop: !_panelOpen && _typedNumber.isEmpty,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _panelOpen) _closePanel();
+        if (didPop) return;
+        if (_typedNumber.isNotEmpty) {
+          _cancelNumber();
+        } else if (_panelOpen) {
+          _closePanel();
+        }
       },
       child: Scaffold(
         backgroundColor: Colors.black,
@@ -513,6 +633,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
                       sourceIndex: _sourceIndex,
                       sourceCount: _sources.length,
                       playing: playing,
+                      sleepTimer: store.sleepTimer,
                     ),
                   ),
                 ),
@@ -528,6 +649,14 @@ class _PlayerScreenState extends State<PlayerScreen> {
                     ),
                   ),
                 ),
+                if (_typedNumber.isNotEmpty)
+                  Positioned(
+                    right: 52,
+                    top: 76,
+                    child: IgnorePointer(
+                      child: _NumberEntryBox(typed: _typedNumber, channel: _typedChannel),
+                    ),
+                  ),
                 AnimatedPositioned(
                   duration: const Duration(milliseconds: 240),
                   curve: Curves.easeOutCubic,
@@ -1082,8 +1211,10 @@ class _InfoOverlay extends StatelessWidget {
     required this.sourceIndex,
     required this.sourceCount,
     required this.playing,
+    required this.sleepTimer,
   });
 
+  final SleepTimer sleepTimer;
   final Channel channel;
   final Channel previous;
   final Channel next;
@@ -1112,11 +1243,30 @@ class _InfoOverlay extends StatelessWidget {
               ),
             ),
             // The Home button sits top-left, drawn by the player above this.
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Spacer(),
-                Clock(showDate: false, timeSize: 24),
+                const Spacer(),
+                ListenableBuilder(
+                  listenable: sleepTimer,
+                  builder: (context, _) => sleepTimer.active
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 22, top: 4),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.bedtime_rounded, size: 18, color: AppColors.saffron),
+                              const SizedBox(width: 8),
+                              Text(
+                                'Sleep in ${sleepTimer.minutesLeft} min',
+                                style: AppText.caption.copyWith(fontSize: 16, color: AppColors.ivory),
+                              ),
+                            ],
+                          ),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+                const Clock(showDate: false, timeSize: 24),
               ],
             ),
           ),
@@ -1218,6 +1368,8 @@ class _InfoOverlay extends StatelessWidget {
                       KeyHint.menu(action: 'Info'),
                       SizedBox(width: 22),
                       KeyHint(keyLabel: 'BACK', action: 'Home'),
+                      SizedBox(width: 22),
+                      KeyHint(keyLabel: '0–9', action: 'Channel number'),
                     ],
                   ),
                 ],
@@ -1259,6 +1411,58 @@ class _ZapHint extends StatelessWidget {
           child: Icon(icon, size: 16, color: AppColors.ivory),
         ),
       ],
+    );
+  }
+}
+
+/// The digits being typed, top-right, with the channel they name so far.
+class _NumberEntryBox extends StatelessWidget {
+  const _NumberEntryBox({required this.typed, required this.channel});
+
+  final String typed;
+  final Channel? channel;
+
+  @override
+  Widget build(BuildContext context) {
+    final blanks = '–' * (NumberEntry.maxDigits - typed.length).clamp(0, NumberEntry.maxDigits);
+    return Container(
+      constraints: const BoxConstraints(minWidth: 180),
+      padding: const EdgeInsets.fromLTRB(22, 14, 22, 16),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.hairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: typed),
+              TextSpan(text: blanks, style: const TextStyle(color: AppColors.faint)),
+            ]),
+            style: const TextStyle(
+              fontFamily: AppFonts.display,
+              fontWeight: FontWeight.w700,
+              fontSize: 56,
+              height: 1,
+              letterSpacing: 4,
+              color: AppColors.saffron,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            channel?.name ?? 'No channel yet',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.caption.copyWith(
+              fontSize: 16,
+              color: channel == null ? AppColors.faint : AppColors.ivory,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

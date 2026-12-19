@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../app/theme.dart';
+import '../data/app_updater.dart';
 import '../data/channel_health.dart';
 import '../data/channel_store.dart';
 import '../data/clock_check.dart';
+import '../data/system_channel.dart';
 import '../models/channel.dart';
 import '../widgets/brand_mark.dart';
 import '../widgets/channel_logo.dart';
@@ -19,9 +21,13 @@ const _menuCollapsed = 92.0;
 const _menuExpanded = 264.0;
 
 class DashboardScreen extends StatefulWidget {
-  const DashboardScreen({super.key, required this.store});
+  const DashboardScreen({super.key, required this.store, this.resumeLastChannel = false});
 
   final ChannelStore store;
+
+  /// App start: open straight on the last channel watched, if the viewer
+  /// wants that. Back from the player still lands on this guide.
+  final bool resumeLastChannel;
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -48,10 +54,36 @@ class _DashboardScreenState extends State<DashboardScreen> {
     isDeviceClockWrong().then((wrong) {
       if (mounted && wrong) setState(() => _clockWrong = true);
     });
+    if (widget.resumeLastChannel) _resumeLastChannel();
+    store.updater.addListener(_onUpdaterChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onUpdaterChanged());
+  }
+
+  bool _updateAnnounced = false;
+
+  /// Says once, wherever the viewer is, that a new version is ready.
+  void _onUpdaterChanged() {
+    final updater = store.updater;
+    if (_updateAnnounced || updater.state != UpdateState.available || !mounted) return;
+    _updateAnnounced = true;
+    showTvNotice(context, 'Lanka Live ${updater.release!.version} is available. Install it from Settings › App updates.',
+        icon: Icons.system_update_rounded);
+  }
+
+  void _resumeLastChannel() {
+    final settings = store.settings;
+    final id = settings.lastChannelId;
+    if (!settings.startOnLastChannel || id == null) return;
+    final channel = store.channels.where((c) => c.id == id).firstOrNull;
+    if (channel == null) return; // gone from the list, or hidden by settings
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _watch(channel);
+    });
   }
 
   @override
   void dispose() {
+    store.updater.removeListener(_onUpdaterChanged);
     for (final n in _menuNodes.values) {
       n.dispose();
     }
@@ -244,7 +276,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
       children: [
         _TopBar(store: store, title: 'Settings'),
         const SizedBox(height: 36),
-        _SettingsPanel(store: store, clockWrong: _clockWrong),
+        // Scrolls once there are more rows than fit; moving focus with the
+        // remote scrolls the focused row into view.
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(bottom: 28),
+            child: _SettingsPanel(store: store, clockWrong: _clockWrong),
+          ),
+        ),
       ],
     );
   }
@@ -963,6 +1002,47 @@ class _SettingsPanel extends StatelessWidget {
             onSelect: () => store.settings.setShowInternational(!showWorld),
           ),
           _SettingsRow(
+            icon: Icons.history_rounded,
+            title: 'Open on last channel',
+            value: store.settings.startOnLastChannel ? 'Starts playing what you watched last' : 'Starts on the guide',
+            toggle: store.settings.startOnLastChannel,
+            onSelect: () => store.settings.setStartOnLastChannel(!store.settings.startOnLastChannel),
+          ),
+          ListenableBuilder(
+            listenable: store.sleepTimer,
+            builder: (context, _) {
+              final timer = store.sleepTimer;
+              return _SettingsRow(
+                icon: Icons.bedtime_rounded,
+                title: 'Sleep timer',
+                value: timer.active
+                    ? '${timer.minutes} min · ${timer.minutesLeft} min left'
+                    : 'Off · OK to choose 30, 60, 90 or 120 min',
+                onSelect: timer.cycle,
+              );
+            },
+          ),
+          _SettingsRow(
+            icon: Icons.power_settings_new_rounded,
+            title: 'Open when projector turns on',
+            value: store.settings.startOnBoot ? 'Lanka Live starts with the projector' : 'Off',
+            toggle: store.settings.startOnBoot,
+            onSelect: () => _toggleStartOnBoot(context),
+          ),
+          ListenableBuilder(
+            listenable: store.updater,
+            builder: (context, _) => _SettingsRow(
+              icon: Icons.system_update_rounded,
+              title: 'App updates',
+              value: _updateLabel(store.updater),
+              warning: store.updater.state == UpdateState.available,
+              onSelect: store.updater.state == UpdateState.checking ||
+                      store.updater.state == UpdateState.downloading
+                  ? null
+                  : () => _onUpdateSelected(context),
+            ),
+          ),
+          _SettingsRow(
             icon: Icons.cloud_sync_rounded,
             title: 'Channel list',
             value: store.updatedOnline ? 'Updated online at start-up' : 'Built-in list (offline at start-up)',
@@ -973,14 +1053,55 @@ class _SettingsPanel extends StatelessWidget {
             value: clockWrong ? 'Wrong — set it in Android Settings' : 'Correct',
             warning: clockWrong,
           ),
-          const _SettingsRow(
+          _SettingsRow(
             icon: Icons.info_outline_rounded,
             title: 'Lanka Live',
-            value: 'Version 1.4.1',
+            value: 'Version ${store.updater.installedVersion ?? '–'}',
           ),
         ],
       ),
     );
+  }
+
+  /// Turning it on also makes sure Android will allow it: from Android 10
+  /// an app may only open itself at boot with "Display over other apps".
+  Future<void> _toggleStartOnBoot(BuildContext context) async {
+    final settings = store.settings;
+    if (settings.startOnBoot) {
+      settings.setStartOnBoot(false);
+      return;
+    }
+    settings.setStartOnBoot(true);
+    if (await SystemChannel.canStartOnBoot()) return;
+    final opened = await SystemChannel.openStartOnBootSettings();
+    if (!context.mounted) return;
+    showTvNotice(
+      context,
+      opened
+          ? 'Turn on "Display over other apps" for Lanka Live so it can open at start-up.'
+          : 'This projector needs "Display over other apps" allowed for Lanka Live to open at start-up.',
+      icon: Icons.power_settings_new_rounded,
+    );
+  }
+
+  static String _updateLabel(AppUpdater updater) => switch (updater.state) {
+        UpdateState.idle || UpdateState.checking => 'Checking…',
+        UpdateState.upToDate => 'Up to date',
+        UpdateState.available => 'Version ${updater.release!.version} available · OK to install',
+        UpdateState.downloading => 'Downloading… ${(updater.progress * 100).round()}%',
+        UpdateState.failed => '${updater.error ?? 'Check failed'} · OK to try again',
+      };
+
+  Future<void> _onUpdateSelected(BuildContext context) async {
+    final updater = store.updater;
+    if (updater.state != UpdateState.available) {
+      updater.check();
+      return;
+    }
+    final message = await updater.downloadAndInstall();
+    if (message != null && context.mounted) {
+      showTvNotice(context, message, icon: Icons.system_update_rounded);
+    }
   }
 }
 

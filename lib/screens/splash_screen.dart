@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import '../app/theme.dart';
 import '../data/channel_repository.dart';
 import '../data/channel_store.dart';
+import '../data/sleep_timer.dart';
 import '../widgets/brand_mark.dart';
 import 'dashboard_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({super.key, required this.sleepTimer});
+
+  final SleepTimer sleepTimer;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -44,15 +47,20 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     ]);
     if (!mounted) return;
     final result = results.first as ChannelLoadResult;
-    final store = ChannelStore(channels: result.channels, updatedOnline: result.updatedOnline);
+    final store = ChannelStore(
+      channels: result.channels,
+      updatedOnline: result.updatedOnline,
+      sleepTimer: widget.sleepTimer,
+    );
     await store.loadPreferences();
     // Health checks run in the background while the guide is on screen.
     store.health.startAutoCheck();
+    store.updater.check(); // in the background; the guide says if one is found
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 700),
-        pageBuilder: (_, _, _) => DashboardScreen(store: store),
+        pageBuilder: (_, _, _) => DashboardScreen(store: store, resumeLastChannel: true),
         transitionsBuilder: (_, animation, _, child) => FadeTransition(
           opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
           child: child,
