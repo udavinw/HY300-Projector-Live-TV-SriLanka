@@ -48,9 +48,38 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   ChannelStore get store => widget.store;
 
+  /// Wraps the page beside the menu, to tell its focus apart from the menu's.
+  final FocusNode _contentScope = FocusNode(debugLabel: 'content', canRequestFocus: false, skipTraversal: true);
+
+  /// Where focus was on the page before the menu opened, to go back to it.
+  FocusNode? _lastContentFocus;
+
+  void _trackContentFocus() {
+    final focus = FocusManager.instance.primaryFocus;
+    if (focus != null && focus.ancestors.contains(_contentScope)) _lastContentFocus = focus;
+  }
+
+  /// Closes the menu by moving focus back onto the page: to where it was,
+  /// or to the page's first item if that is gone (the page changed).
+  void _closeMenu() {
+    if (!mounted || !_menuOpen) return;
+    final last = _lastContentFocus;
+    if (last != null && last.canRequestFocus && last.ancestors.contains(_contentScope)) {
+      last.requestFocus();
+      return;
+    }
+    for (final node in _contentScope.traversalDescendants) {
+      if (node.canRequestFocus) {
+        node.requestFocus();
+        return;
+      }
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    FocusManager.instance.addListener(_trackContentFocus);
     isDeviceClockWrong().then((wrong) {
       if (mounted && wrong) setState(() => _clockWrong = true);
     });
@@ -84,6 +113,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void dispose() {
     store.updater.removeListener(_onUpdaterChanged);
+    FocusManager.instance.removeListener(_trackContentFocus);
+    _contentScope.dispose();
     for (final n in _menuNodes.values) {
       n.dispose();
     }
@@ -177,11 +208,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
               children: [
                 Positioned.fill(
                   left: _menuCollapsed,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(44, 28, 52, 0),
-                    child: _section == null ? _buildSettings() : _buildGuide(),
+                  child: Focus(
+                    focusNode: _contentScope,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(44, 28, 52, 0),
+                      child: _section == null ? _buildSettings() : _buildGuide(),
+                    ),
                   ),
                 ),
+                // While the menu is open, a click or touch anywhere beside it
+                // closes it (the remote does this with ▶ or by picking an item).
+                if (_menuOpen)
+                  Positioned.fill(
+                    left: _menuExpanded,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _closeMenu,
+                    ),
+                  ),
                 Positioned(
                   left: 0,
                   top: 0,
@@ -194,6 +238,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     favouritesCount: store.channelsIn(GuideSection.favourites).length,
                     onOpenChanged: (open) => setState(() => _menuOpen = open),
                     onSelect: _selectSection,
+                    // A click on a menu item opens that page and closes the
+                    // menu once the page is built.
+                    onTapSelect: (section) {
+                      final changed = section != _section;
+                      _selectSection(section);
+                      if (changed) _lastContentFocus = null; // the old page's focus is gone
+                      WidgetsBinding.instance.addPostFrameCallback((_) => _closeMenu());
+                    },
                   ),
                 ),
               ],
@@ -301,6 +353,7 @@ class _SideMenu extends StatelessWidget {
     required this.favouritesCount,
     required this.onOpenChanged,
     required this.onSelect,
+    required this.onTapSelect,
   });
 
   final bool open;
@@ -310,6 +363,9 @@ class _SideMenu extends StatelessWidget {
   final int favouritesCount;
   final ValueChanged<bool> onOpenChanged;
   final ValueChanged<GuideSection?> onSelect;
+
+  /// The same, chosen with a click or touch instead of OK.
+  final ValueChanged<GuideSection?> onTapSelect;
 
   /// Up/Down walk the menu items in order, Settings last. Left to Flutter's
   /// directional search, Down from the last section would land on a channel
@@ -337,7 +393,8 @@ class _SideMenu extends StatelessWidget {
         curve: Curves.easeOutCubic,
         width: open ? _menuExpanded : _menuCollapsed,
         decoration: BoxDecoration(
-          color: open ? const Color(0xF2111114) : const Color(0xFF111114),
+          // Opaque even when open, so the page beneath never shows through.
+          color: const Color(0xFF111114),
           border: const Border(right: BorderSide(color: AppColors.hairline)),
           boxShadow: open
               ? [BoxShadow(color: Colors.black.withValues(alpha: 0.6), blurRadius: 60, offset: const Offset(20, 0))]
@@ -381,6 +438,7 @@ class _SideMenu extends StatelessWidget {
                         open: open,
                         selected: selected == s,
                         onSelect: () => onSelect(s),
+                        onTap: () => onTapSelect(s),
                       ),
                     const Spacer(),
                     _MenuItem(
@@ -390,6 +448,7 @@ class _SideMenu extends StatelessWidget {
                       open: open,
                       selected: selected == null,
                       onSelect: () => onSelect(null),
+                      onTap: () => onTapSelect(null),
                     ),
                   ],
                 ),
@@ -410,6 +469,7 @@ class _MenuItem extends StatelessWidget {
     required this.open,
     required this.selected,
     required this.onSelect,
+    required this.onTap,
     this.badge,
   });
 
@@ -419,6 +479,7 @@ class _MenuItem extends StatelessWidget {
   final bool open;
   final bool selected;
   final VoidCallback onSelect;
+  final VoidCallback onTap;
   final String? badge;
 
   @override
@@ -427,6 +488,7 @@ class _MenuItem extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: TvFocusable(
         focusNode: node,
+        onTap: onTap,
         onSelect: onSelect,
         builder: (context, focused) {
           final color = focused

@@ -9,6 +9,7 @@ class TvFocusable extends StatefulWidget {
     super.key,
     required this.builder,
     this.onSelect,
+    this.onTap,
     this.onFocusChange,
     this.onMenu,
     this.focusNode,
@@ -18,6 +19,10 @@ class TvFocusable extends StatefulWidget {
 
   final Widget Function(BuildContext context, bool focused) builder;
   final VoidCallback? onSelect;
+
+  /// A click or touch, when it should do more than [onSelect] (which it
+  /// runs otherwise). Either way the item takes focus first.
+  final VoidCallback? onTap;
   final ValueChanged<bool>? onFocusChange;
 
   /// The remote's ≡ Menu button while this item has focus.
@@ -56,6 +61,16 @@ class _TvFocusableState extends State<TvFocusable> {
     _node.requestFocus();
   }
 
+  /// A click moves focus here like the remote would, so whatever had focus
+  /// (such as the open side menu) lets go of it.
+  void _handleTap() {
+    if (!_node.hasFocus) {
+      _focusFromPointer = true;
+      _node.requestFocus();
+    }
+    (widget.onTap ?? widget.onSelect)?.call();
+  }
+
   void _handleFocus(bool focused) {
     setState(() => _focused = focused);
     widget.onFocusChange?.call(focused);
@@ -91,7 +106,7 @@ class _TvFocusableState extends State<TvFocusable> {
         onHover: _handleHover,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: widget.onSelect,
+          onTap: _handleTap,
           child: widget.builder(context, _focused),
         ),
       ),
