@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android%20TV%20%7C%20projectors-3ddc84)
 ![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter)
-![Version](https://img.shields.io/badge/version-1.4.1-E9A13B)
+![Version](https://img.shields.io/badge/version-1.5.0-E9A13B)
 
 <img src="docs/screenshots/guide.png" alt="The channel guide: a large preview of the focused channel above a grid of channel tiles" width="100%">
 
@@ -98,7 +98,7 @@ Typed numbers tune as soon as no longer number could still match. Otherwise they
 2. Copy it to the projector (USB stick, or a file-sharing app such as *Send Files to TV*), or install it from a computer:
    ```sh
    adb connect <projector-ip>
-   adb install -r LankaLive-v1.4.1.apk
+   adb install -r LankaLive-v1.5.0.apk
    ```
 3. If Android asks, allow your file manager to **install unknown apps**.
 4. Open **Lanka Live** from the home screen. It appears in both the regular and the Android TV launcher.
@@ -161,9 +161,9 @@ Without it, release builds fall back to the debug key, which is fine for testing
 
 The in-app updater reads this repository's **latest GitHub Release**.
 
-1. Bump `version:` in [pubspec.yaml](pubspec.yaml), for example `1.5.0+7`.
+1. Bump `version:` in [pubspec.yaml](pubspec.yaml), for example `1.6.0+8`.
 2. Build the release APK, signed with your usual key.
-3. Create a GitHub Release tagged **`v1.5.0`** (the version without the `+build` part) and attach the `.apk`.
+3. Create a GitHub Release tagged **`v1.6.0`** (the version without the `+build` part) and attach the `.apk`.
 
 At start-up, projectors running an older version say a new version is available, and **Settings › App updates** installs it. The repository must be **public** for this to work, because the app doesn't sign in to GitHub.
 
